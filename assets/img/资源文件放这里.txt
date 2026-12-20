@@ -1,0 +1,4 @@
+图片资源统一放这里：assets/img/
+首页轮播必须文件：logo.jpg、无限进步.jpeg、领导会谈.jpg、001.png
+文件名和扩展名必须完全一致。也可放在网站根目录（index.html 同级）或根目录 img/，但建议统一放在本目录。
+音频彩蛋音乐.mp3 请放在网站根目录（与 index.html 同级）。详细说明见上一级 README.txt。
