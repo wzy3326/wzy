@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羽你同行 官方网站</title>
+<meta name="description" content="羽你同行官方网站：官方公告、活动、活动记录、知识库、梗专区、群成员与联系我。">
+<meta property="og:title" content="羽你同行 官方网站">
+<meta property="og:description" content="记录每一次挥拍与思考 · 简洁、商务、官方。">
+<meta property="og:type" content="website">
+<link rel="icon" data-img="logo" href="logo.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+
+<header class="site-header" id="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#home" data-view="home">
+      <img class="brand-logo" data-img="logo" src="logo.jpg" alt="羽你同行 Logo">
+      <span class="brand-text">
+        <span class="brand-name">羽你同行</span>
+        <span class="brand-sub">YUNI OFFICIAL</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <button class="nav-link is-active" data-view="home">首页</button>
+      <button class="nav-link" data-view="activities">活动</button>
+      <button class="nav-link" data-view="knowledge">知识库</button>
+      <button class="nav-link" data-view="memes">梗专区</button>
+      <div class="nav-item" id="about-drop">
+        <a class="nav-link" id="about-trigger" href="#about" aria-haspopup="true" aria-expanded="false">关于我们 ▾</a>
+        <div class="dropdown">
+          <a href="#about-intro" data-view="about" data-anchor="about-intro">群简介</a>
+          <a href="#our-story" data-view="about" data-anchor="our-story">我们的故事</a>
+          <a href="#members" data-view="about" data-anchor="members">群成员</a>
+          <a href="#future" data-view="about" data-anchor="future">未来规划</a>
+          <a href="#join" data-view="about" data-anchor="join">加入我们</a>
+          <a href="#contact" data-view="about" data-anchor="contact">联系我</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-group" role="group" aria-label="主题模式">
+        <button id="theme-light" title="日间模式" aria-label="日间模式">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button id="theme-auto" title="自动模式（白天浅色 / 夜间深色）" aria-label="自动模式">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+          <span class="auto-label">自动</span>
+        </button>
+        <button id="theme-dark" class="is-active" title="夜间模式" aria-label="夜间模式">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <button class="pill-btn" id="admin-toggle" title="本地内容编辑（仅保存在当前浏览器）">本地编辑</button>
+      <button class="icon-action menu-btn" id="menu-toggle" aria-label="菜单" aria-controls="nav" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="welcome-bar">
+  <div class="welcome-inner">
+    <div class="welcome-left">
+      <span class="status-pulse"></span>
+      <div>
+        <div class="welcome-title" id="welcome-title">羽你同行官方网站，欢迎您！</div>
+      </div>
+    </div>
+    <div class="welcome-meta">
+      <span class="chip"><b>时间</b> <span id="clock-time">--:--:--</span></span>
+      <span class="chip"><b>日期</b> <span id="clock-date">----</span></span>
+      <span class="chip"><b>农历</b> <span id="clock-lunar">--</span></span>
+      <span class="chip"><b>天气</b> <span id="weather-text">读取中</span></span>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <section class="view is-active" id="view-home">
+    <div class="announcement-bar" aria-label="官方公告">
+      <span class="announcement-label">官方公告</span>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="notice-track"></div>
+      </div>
+    </div>
+
+    <div class="promo-carousel" id="carousel" aria-label="首页产品宣传轮播">
+      <div id="promo-slides"></div>
+      <div class="promo-controls">
+        <div class="promo-dots" id="promo-dots"></div>
+      </div>
+    </div>
+
+    <div class="glow-grid">
+      <article class="glow-card">
+        <div>
+          <span class="glow-tag">OFFICIAL PORTAL · 无限进步</span>
+          <h1>羽你同行<br>记录每一次挥拍与思考</h1>
+          <p>官方网站 · 活动公告 · 活动记录 · 知识库 · 梗专区。以商务与官方标准，沉淀社群共同记忆。</p>
+        </div>
+        <div>
+          <div class="glow-metrics">
+            <div class="metric"><b>2026</b><span>年终总结</span></div>
+            <div class="metric"><b>2007</b><span>会客室专题</span></div>
+            <div class="metric"><b>∞</b><span>无限进步</span></div>
+          </div>
+          <div class="glow-actions">
+            <button class="btn btn-gold" data-view="activities">查看活动</button>
+            <button class="btn btn-glass" data-view="memes" data-anchor="red-dossier">专题会谈简报</button>
+            <button class="btn btn-glass" data-view="knowledge">知识库</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="glow-side">
+        <article class="glow-mini" data-view="activities" style="cursor:pointer">
+          <span class="mini-tag">CURRENT · 正在举行</span>
+          <h3>近期活动与年度混剪</h3>
+          <p>展示正在进行的 2026 年终总结视频剪辑、社会实践课程与年度大混剪计划。</p>
+        </article>
+        <article class="glow-mini" data-view="knowledge" style="cursor:pointer">
+          <span class="mini-tag">KNOWLEDGE · 知识库</span>
+          <h3>新人指南 · 电脑工具 · B站教程</h3>
+          <p>新人指南已置顶；持续整理实用工具、学习教程与个人思考，配套 B 站视频讲解。</p>
+        </article>
+        <article class="glow-mini">
+          <span class="mini-tag">SUPPORT · 友情捐赠</span>
+          <h3>请喝一杯咖啡</h3>
+          <p>网站维护和创作都需要精力，可以请喝一杯咖啡吗？</p>
+          <div style="margin-top:12px"><button class="btn btn-ghost" id="open-donate-card">查看投喂方式</button></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card" data-view="activities">
+        <span class="card-tag">ACTIVITIES</span>
+        <h3>正在举行的活动</h3>
+        <p>2026 年终总结视频剪辑、社会实践课程与年度大混剪。</p>
+        <div class="card-meta">进入活动 →</div>
+      </article>
+      <article class="card" data-view="memes" data-anchor="red-dossier">
+        <span class="card-tag">MEME ZONE</span>
+        <h3>专题会谈简报</h3>
+        <p>2007 会客室专题会谈与社群经典名场面。</p>
+        <div class="card-meta">直达专题 →</div>
+      </article>
+      <article class="card" data-view="about" data-anchor="future">
+        <span class="card-tag">ROADMAP</span>
+        <h3>未来规划</h3>
+        <p>官方阶段计划与长期运营方向。</p>
+        <div class="card-meta">查看规划 →</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 活动 -->
+  <section class="view" id="view-activities">
+    <div class="page-head">
+      <p class="eyebrow">ACTIVITIES</p>
+      <h2 class="page-title">活动</h2>
+      <p class="page-desc">默认展示正在举行或预计开始的活动；往期内容可切换至「活动记录」查看。</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn is-active" data-tab-target="act-live">正在举行 / 预计活动</button>
+      <button class="tab-btn" data-tab-target="act-history">活动记录</button>
+    </div>
+
+    <div class="tab-pane is-active" id="act-live">
+      <div id="act-live-dynamic"></div>
+    </div>
+
+    <div class="tab-pane" id="act-history">
+      <div class="list">
+        <div class="list-item">
+          <time>2025</time>
+          <div>
+            <h3>2025年终混剪视频</h3>
+            <p>2025 年度回忆混剪视频，记录一路走来的活动与快乐瞬间。</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <time>活动</time>
+          <div>
+            <h3>定位躲猫猫大赛（微信定位躲猫猫）</h3>
+            <p>通过微信定位展开的趣味躲猫猫大赛，社群线下互动名场面。</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <time>活动</time>
+          <div>
+            <h3>樱花公园打羽毛球</h3>
+            <p>樱花公园线下羽毛球活动，约球、运动与交流。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知识库 -->
+  <section class="view" id="view-knowledge">
+    <div class="page-head">
+      <p class="eyebrow">KNOWLEDGE BASE</p>
+      <h2 class="page-title">知识库</h2>
+      <p class="page-desc">新人指南、人生感悟、电脑工具、B站教程与电脑维修记录。点击卡片查看详情。</p>
+    </div>
+
+    <section id="knowledge-ai" style="margin-bottom:24px">
+      <div class="page-head" style="padding-top:0">
+        <p class="eyebrow">BILIBILI VIDEO · 精选视频</p>
+        <h3 style="font-family:var(--font-kai);font-size:1.35rem;letter-spacing:.06em;margin-top:4px">AI可以取代我，那我的意义是？</h3>
+      </div>
+      <div class="video-embed-wrap">
+        <iframe
+          src="https://player.bilibili.com/player.html?bvid=BV1QMSjBREzr&page=1&high_quality=1&danmaku=0&autoplay=false"
+          scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"
+          title="AI可以取代我，那我的意义是？">
+        </iframe>
+      </div>
+      <div class="video-fallback">
+        <span style="font-size:.84rem;color:var(--muted)">如果站内无法播放，请点击右侧按钮前往 B 站观看。</span>
+        <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1QMSjBREzr/" target="_blank" rel="noopener">前往 B 站观看</a>
+      </div>
+    </section>
+
+    <div class="grid-3" id="knowledge-grid">
+      <article class="card card-featured" data-knowledge="guide">
+        <span class="card-tag">GUIDE · 置顶</span>
+        <h3>新人指南</h3>
+        <p>群规要点、入群流程、约球安全与确认方式，新成员必看。</p>
+        <div class="card-meta">立即阅读 →</div>
+      </article>
+      <article class="card" data-knowledge="essay">
+        <span class="card-tag">ESSAY</span>
+        <h3>人生感悟</h3>
+        <p>关于训练、复盘、节奏与长期主义的个人思考。</p>
+        <div class="card-meta">点击阅读 →</div>
+      </article>
+      <article class="card" data-knowledge="tools">
+        <span class="card-tag">TOOLS</span>
+        <h3>电脑工具</h3>
+        <p>效率工具、系统维护、截图压缩、网络工具等整理。</p>
+        <div class="card-meta">查看清单 →</div>
+      </article>
+      <article class="card" data-knowledge="bilibili">
+        <span class="card-tag">BILIBILI</span>
+        <h3>B 站教程</h3>
+        <p>配套视频讲解，方便新手理解操作步骤。</p>
+        <div class="card-meta">查看视频 →</div>
+      </article>
+      <article class="card" data-knowledge="repair">
+        <span class="card-tag">REPAIR</span>
+        <h3>电脑维修记录</h3>
+        <p>电脑故障排查、维修经历与经验记录。</p>
+        <div class="card-meta">查看记录 →</div>
+      </article>
+      <article class="card" data-knowledge="note">
+        <span class="card-tag">NOTE</span>
+        <h3>随记与灵感</h3>
+        <p>日常短记、灵感片段与待整理内容。</p>
+        <div class="card-meta">查看随记 →</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 梗专区 -->
+  <section class="view" id="view-memes">
+    <div class="page-head">
+      <p class="eyebrow">MEME ZONE · SPECIAL ARCHIVE</p>
+      <h2 class="page-title">梗专区</h2>
+      <p class="page-desc">收录羽你同行社群经典名场面与专题归档。点击图片可查看大图。</p>
+    </div>
+
+    <article class="red-dossier" id="red-dossier">
+      <div class="red-dossier-top">
+        <div class="red-emblem">
+          <div class="red-star">★</div>
+          <h3>2007 会客室专题会谈简报</h3>
+        </div>
+        <div class="red-doc-no">随州市城乡总体规划工作 · 2026.07.16</div>
+      </div>
+      <div class="red-dossier-body">
+        <div class="red-photo-wrap">
+          <div class="red-photo-frame">
+            <img data-img="领导会谈" data-src="领导会谈.jpg" data-lightbox="领导会谈 · 握手致意与合影留念" alt="领导会谈">
+            <div class="red-photo-cap">2007 会客室 · 握手致意与合影留念</div>
+          </div>
+          <div class="red-photo-pair">
+            <div>
+              <div class="red-photo-frame">
+                <img data-img="会客室" data-src="会客室.jpg" data-lightbox="2007 会客室现场" alt="会客室">
+              </div>
+              <div class="red-photo-cap">2007 会客室 · 会谈现场</div>
+            </div>
+            <div>
+              <div class="red-photo-frame">
+                <img data-img="人民利益高于一切" data-src="人民利益高于一切.png" data-placeholder="人民利益高于一切" data-lightbox="人民利益高于一切" alt="人民利益高于一切">
+              </div>
+              <div class="red-photo-cap">人民利益高于一切</div>
+            </div>
+          </div>
+        </div>
+        <div class="red-copy">
+          <p>2026年7月16日，两位领导在2007会客室就随州市城乡总体规划工作举行了专题会谈。规划是城市发展的总纲，此次会谈主要围绕已获省政府批复的《随州市国土空间总体规划（2025—2035年）》的深化实施与动态维护展开！</p>
+          <p>两位领导就随州市城乡总体规划举行了专题会谈。会谈在亲切友好的氛围中进行，双方领导首先握手致意并合影留念，充分体现了对本次规划工作的高度重视。</p>
+          <p>在随后的规划方案审议环节，领导们认真听取了汇报，其中一位领导双手背于身后，长时间驻足于规划总图前，仔细审视总体空间布局与关键节点，并就动态维护与底线管控等核心问题提出了重要指导意见。</p>
+          <div class="red-stamp">
+            <span>专题：2007 会客室规划工作会谈</span>
+            <span>归档：羽你同行官方网站 · 梗专区</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="page-head" style="padding-top:10px" id="fun-gallery">
+      <p class="eyebrow">COMMUNITY CLASSICS</p>
+      <h2 class="page-title" style="font-size:1.55rem">社群名场面图库</h2>
+    </div>
+    <div class="fun-grid">
+      <div class="fun-card" data-lightbox="厕所小伍总览图">
+        <div class="img-box"><img data-img="厕所小伍总览图" data-src="厕所小伍总览图.jpg" alt="厕所小伍总览图"></div>
+        <div class="cap">厕所小伍总览图 · 社群经典梗图</div>
+      </div>
+      <div class="fun-card" data-lightbox="马桶中的小伍">
+        <div class="img-box"><img data-img="马桶中的小伍" data-src="马桶中的小伍.jpg" alt="马桶中的小伍"></div>
+        <div class="cap">马桶中的小伍 · 彩蛋收藏</div>
+      </div>
+      <div class="fun-card" data-lightbox="启航">
+        <div class="img-box"><img data-img="启航" data-src="启航.jpg" alt="启航"></div>
+        <div class="cap">启航 · 成员风采</div>
+      </div>
+      <div class="fun-card" data-lightbox="小李">
+        <div class="img-box"><img data-img="小李" data-src="小李.jpg" alt="小李"></div>
+        <div class="cap">小李 · 成员风采</div>
+      </div>
+      <div class="fun-card fun-card--wide" data-lightbox="无限进步">
+        <div class="img-box"><img data-img="无限进步" data-src="无限进步.jpeg" alt="无限进步"></div>
+        <div class="cap">无限进步 · 社群主视觉</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section class="view" id="view-about">
+    <div class="page-head" id="about-intro">
+      <p class="eyebrow">ABOUT US</p>
+      <h2 class="page-title">关于我们</h2>
+      <p class="page-desc">群简介、我们的故事、群成员、未来规划、加入我们与联系我。</p>
+    </div>
+
+    <div class="future-box">
+      <h3>群简介</h3>
+      <p>「羽你同行」是以羽毛球运动交流、技术分享、线下活动为核心，同时鼓励成员记录生活、分享思考与实用工具的非营利性社群。我们倡导安全运动、理性讨论、互相尊重；线上言论不延伸为线下骚扰，群内事务公开透明，重大修订由活跃成员共同监督。</p>
+    </div>
+
+    <div class="page-head" id="our-story" style="padding-top:8px">
+      <p class="eyebrow">OUR STORY</p>
+      <h2 class="page-title" style="font-size:1.65rem">我们的故事</h2>
+      <p class="page-desc">网站与社群的历史记录时间线。</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <time>2025 · 建站起点</time>
+        <h3>第一次手动创建官网</h3>
+        <p>确定「羽你同行」名称、群规与最初页面，并写下给莫妮卡的信。</p>
+      </div>
+      <div class="timeline-item">
+        <time>2026 · 官网升级</time>
+        <h3>商务科技风格改版</h3>
+        <p>启用深海蓝 + 科技青 + 香槟金视觉、产品宣传轮播与光感模块。</p>
+      </div>
+      <div class="timeline-item">
+        <time>2026 · 专题归档</time>
+        <h3>2007 会客室专题会谈</h3>
+        <p>2026年7月16日会谈专题正式收录进梗专区，以正式红头简报风格呈现。</p>
+      </div>
+      <div class="timeline-item">
+        <time>2026 · 内容规划</time>
+        <h3>2026 年终总结与未来规划</h3>
+        <p>持续整理年终视频、社会实践课程、年度大混剪与知识库内容。</p>
+      </div>
+    </div>
+
+    <details class="egg" open>
+      <summary>彩蛋 · 亲爱的莫妮卡 & 音乐播放器</summary>
+      <p>亲爱的莫妮卡：当你看到这封信的时候，我刚在白云湖边上吃了一碗石花粉，还吹了晚风听了 Jay，我在这找到朋友了，就不回南区了。</p>
+      <div class="music-player">
+        <audio controls loop preload="none">
+          <source src="彩蛋音乐.mp3" type="audio/mpeg">
+          您的浏览器不支持音频播放。
+        </audio>
+        <div class="music-tip">音乐文件请命名为 <b>彩蛋音乐.mp3</b> 放在网站同目录即可播放。</div>
+      </div>
+    </details>
+
+    <div class="page-head" id="members" style="padding-top:6px">
+      <p class="eyebrow">MEMBERS</p>
+      <h2 class="page-title" style="font-size:1.65rem">群成员</h2>
+    </div>
+    <div class="member-grid">
+      <div class="member-card">
+        <img class="member-avatar" data-img="启航" data-src="启航.jpg" alt="启航">
+        <h4>启航</h4>
+        <div class="member-role">CONVENOR · 发起 / 联络</div>
+        <p>社群统筹、对外联络与官网维护。</p>
+      </div>
+      <div class="member-card">
+        <img class="member-avatar" data-img="小李" data-src="小李.jpg" alt="小李">
+        <h4>小李</h4>
+        <div class="member-role">CORE MEMBER · 活跃成员</div>
+        <p>活动现场气氛担当，2007 会客室会谈主演之一。</p>
+      </div>
+      <div class="member-card">
+        <img class="member-avatar" data-img="logo" src="logo.jpg" alt="管理组">
+        <h4>管理组</h4>
+        <div class="member-role">ADMIN TEAM · 群规与秩序</div>
+        <p>负责公告、违规处理、申诉监督与资料归档。</p>
+      </div>
+    </div>
+
+    <div class="page-head" id="future" style="padding-top:6px">
+      <p class="eyebrow">OFFICIAL ROADMAP</p>
+      <h2 class="page-title" style="font-size:1.65rem">未来规划</h2>
+      <p class="page-desc">官方板块 · 以文字说明我们接下来计划做什么。</p>
+    </div>
+    <div class="future-box" id="future-dynamic"></div>
+
+    <div class="page-head" id="join" style="padding-top:6px">
+      <p class="eyebrow">JOIN US</p>
+      <h2 class="page-title" style="font-size:1.65rem">加入我们</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>添加管理员</h4>
+          <p>
+            QQ：<span class="qq-code">1627877291</span> 或者点击下方联系我
+            <span class="qq-inline">
+              <a class="qq-btn qq-friend" href="https://qm.qq.com/q/Lj5eLDe1ws" target="_blank" rel="noopener" style="padding:8px 14px;font-size:.84rem">
+                <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M433.754 420.445c-11.526 1.393-44.86-52.741-44.86-52.741 0 31.345-16.136 72.247-51.051 101.786 16.842 5.192 54.843 19.167 45.803 34.421-7.316 12.343-125.51 7.881-159.632 4.037-34.122 3.844-152.316 8.306-159.632-4.037-9.045-15.25 28.918-29.214 45.783-34.415-34.92-29.539-51.059-70.445-51.059-101.792 0 0-33.334 54.134-44.859 52.741-5.37-.65-12.424-29.644 9.347-99.704 10.261-33.024 21.995-60.478 40.144-105.779C60.683 98.063 108.982.006 224 0c113.737.006 163.156 96.133 160.264 214.963 18.118 45.223 29.912 72.85 40.144 105.778 21.768 70.06 14.716 99.053 9.346 99.704z"/></svg>
+                联系我
+              </a>
+            </span>
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>发送验证</h4>
+          <p>备注“羽你同行+年龄+昵称”一定要备注哦～否则不通过。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>通过审核</h4>
+          <p>管理员会与你简单进行线上线下的沟通和交流，即可通过审核。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="future-box">
+      <h3>加入 QQ 群聊</h3>
+      <p>也可点击下方按钮申请加入羽你同行官方 QQ 群：</p>
+      <p style="margin-top:14px">
+        <a class="qq-btn qq-group" href="https://qm.qq.com/q/XStiu0rNug" target="_blank" rel="noopener">
+          <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M433.754 420.445c-11.526 1.393-44.86-52.741-44.86-52.741 0 31.345-16.136 72.247-51.051 101.786 16.842 5.192 54.843 19.167 45.803 34.421-7.316 12.343-125.51 7.881-159.632 4.037-34.122 3.844-152.316 8.306-159.632-4.037-9.045-15.25 28.918-29.214 45.783-34.415-34.92-29.539-51.059-70.445-51.059-101.792 0 0-33.334 54.134-44.859 52.741-5.37-.65-12.424-29.644 9.347-99.704 10.261-33.024 21.995-60.478 40.144-105.779C60.683 98.063 108.982.006 224 0c113.737.006 163.156 96.133 160.264 214.963 18.118 45.223 29.912 72.85 40.144 105.778 21.768 70.06 14.716 99.053 9.346 99.704z"/></svg>
+          加入 QQ 群聊
+        </a>
+      </p>
+    </div>
+
+    <div class="page-head" id="contact" style="padding-top:6px">
+      <p class="eyebrow">CONTACT</p>
+      <h2 class="page-title" style="font-size:1.65rem">联系我</h2>
+    </div>
+    <div class="future-box">
+      <h3>创始人 / 群主 / 管理员联系方式</h3>
+      <p>管理员 QQ：<span class="qq-code">1627877291</span>。我是本群管理员、群主，也是网站创始人。如需联系、合作或反馈重要事项，可点击下方按钮加我为 QQ 好友：</p>
+      <p style="margin-top:14px">
+        <a class="qq-btn qq-friend" href="https://qm.qq.com/q/Lj5eLDe1ws" target="_blank" rel="noopener">
+          <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M433.754 420.445c-11.526 1.393-44.86-52.741-44.86-52.741 0 31.345-16.136 72.247-51.051 101.786 16.842 5.192 54.843 19.167 45.803 34.421-7.316 12.343-125.51 7.881-159.632 4.037-34.122 3.844-152.316 8.306-159.632-4.037-9.045-15.25 28.918-29.214 45.783-34.415-34.92-29.539-51.059-70.445-51.059-101.792 0 0-33.334 54.134-44.859 52.741-5.37-.65-12.424-29.644 9.347-99.704 10.261-33.024 21.995-60.478 40.144-105.779C60.683 98.063 108.982.006 224 0c113.737.006 163.156 96.133 160.264 214.963 18.118 45.223 29.912 72.85 40.144 105.778 21.768 70.06 14.716 99.053 9.346 99.704z"/></svg>
+          点击加我为 QQ 好友
+        </a>
+      </p>
+      <p style="margin-top:12px;font-size:.84rem;color:var(--faint)">日常反馈也可通过页面底部「举报与投诉」提交匿名或实名信息。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <img data-img="logo" src="logo.jpg" alt="羽你同行">
+      <div>
+        <b>羽你同行 官方网站</b>
+        <div style="font-size:.76rem;color:var(--faint)">记录 · 分享 · 导航 · 无限进步</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <button data-view="about">关于我们</button>
+      <button data-view="about" data-anchor="our-story">我们的故事</button>
+      <button data-view="about" data-anchor="join">加入我们</button>
+      <button id="open-donate-footer">友情捐赠</button>
+      <button id="open-disclaimer">免责声明</button>
+      <button id="open-report">举报与投诉</button>
+      <a href="https://qm.qq.com/q/XStiu0rNug" target="_blank" rel="noopener">QQ 群</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 羽你同行管理委员会 · 版权所有</span>
+    <span>官方站点 · 非营利交流社群</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal-donate" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head"><h3>友情捐赠 · 投喂方式</h3><button class="modal-close" data-close-modal>×</button></div>
+    <div class="modal-body donate-box">
+      <div class="donate-quote">“网站维护和创作都需要精力，可以请喝一杯咖啡吗？”</div>
+      <img class="donate-img" data-img="赞助" src="赞助.jpg" alt="赞助码">
+      <div class="donate-hint">感谢每一份支持。将收款码图片命名为「赞助.jpg」放在网站同目录即可显示。</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-disclaimer" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head"><h3>免责声明</h3><button class="modal-close" data-close-modal>×</button></div>
+    <div class="modal-body">
+      <h4>一、社群性质</h4>
+      <p>「羽你同行」为爱好者自发组成的非营利性交流社群，官方网站用于记录活动、分享感悟与提供导航，不代表任何政府机关、学校或商业机构。</p>
+      <h4>二、运动与线下安全</h4>
+      <p>羽毛球及其他体育活动存在受伤风险，参与活动应量力而行、做好热身并自行承担相应风险。约球建议 2 人以上组队，谨慎单独与陌生人线下见面。</p>
+      <h4>三、外部链接与交易</h4>
+      <p>站内可能包含 QQ 群、B 站、装备商店等外部链接，其内容与风险由对应平台负责。群内涉及 AA 费用、装备团购等金钱交易请自行核实，风险自负，与本站及管理组无关。</p>
+      <h4>四、版权与肖像</h4>
+      <p>成员照片与昵称仅用于社群内部展示；如权利人对内容有异议，可通过「举报与投诉」联系管理组处理。</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-report" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head"><h3>举报与投诉</h3><button class="modal-close" data-close-modal>×</button></div>
+    <div class="modal-body">
+      <p>受理范围：广告诈骗、风险链接、人身攻击、违规言论、隐私侵犯、管理员滥用权限、线下安全风险等。</p>
+      <p>当前页面仅在本机生成举报文本并尝试复制，不会自动发送、上传或保存举报内容。请复制后通过 QQ 等渠道发送给群主或管理员；实际受理与处理时限以管理组确认为准。</p>
+      <div class="tabs">
+        <button class="tab is-active" data-tab="anon">匿名举报</button>
+        <button class="tab" data-tab="real">实名举报</button>
+      </div>
+      <form class="form-panel is-active" data-panel="anon" data-report="anon">
+        <div class="field"><label>举报/投诉内容</label><textarea name="内容" required placeholder="请描述对象、时间、经过与相关证据说明"></textarea></div>
+        <button class="btn btn-primary" type="submit">生成并复制文本</button>
+        <div class="form-msg"></div>
+      </form>
+      <form class="form-panel" data-panel="real" data-report="real">
+        <div class="field"><label>你的姓名/昵称</label><input name="姓名" required></div>
+        <div class="field"><label>联系方式</label><input name="联系方式" required placeholder="QQ / 微信 / 邮箱"></div>
+        <div class="field"><label>举报/投诉内容</label><textarea name="内容" required></textarea></div>
+        <button class="btn btn-primary" type="submit">生成并复制文本</button>
+        <div class="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-knowledge" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="knowledge-modal-title">知识库</h3><button class="modal-close" data-close-modal>×</button></div>
+    <div class="modal-body" id="knowledge-modal-body"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-admin" aria-hidden="true">
+  <div class="modal-card admin-panel">
+    <div class="modal-head"><h3>本地内容编辑</h3><button class="modal-close" data-close-modal>×</button></div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px">这是公开的本地编辑工具，不是管理员身份验证。修改仅尝试保存在当前浏览器 <code>localStorage</code>，不会同步到其他设备或上传服务器。正式上线前，请接入有权限控制的后台。</p>
+      <div class="field">
+        <label>官方公告（首页顶部从右到左滚动文字）</label>
+        <textarea id="admin-notice"></textarea>
+      </div>
+      <div class="field">
+        <label>正在举行的活动（每行一条，格式：状态 | 标题 | 描述）</label>
+        <textarea id="admin-activities" style="min-height:120px"></textarea>
+      </div>
+      <div class="field">
+        <label>未来规划（每行一条，格式：标题 | 阶段 | 描述）</label>
+        <textarea id="admin-future" style="min-height:120px"></textarea>
+      </div>
+      <div class="field">
+        <label>下滑后导航栏背景不透明度：<span id="admin-nav-opacity-val">0%</span></label>
+        <input type="range" id="admin-nav-opacity" min="0" max="100" step="1" value="0">
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="admin-save">保存并应用</button>
+        <button class="btn btn-ghost" id="admin-reset">恢复默认内容</button>
+        <button class="btn btn-ghost" data-close-modal>关闭</button>
+      </div>
+      <div class="form-msg" id="admin-msg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" aria-label="关闭">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一张">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">›</button>
+  <div class="lightbox-stage">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+    <div class="lightbox-count" id="lightbox-count"></div>
+  </div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
